@@ -1,0 +1,142 @@
+{
+  "site": {
+    "email": "santhose@pigmint.in",
+    "whatsapp": "919080480025",
+    "location": "",
+    "instagram": "",
+    "linkedin": "",
+    "parent": "Jothi Calendar",
+    "years": "30"
+  },
+  "home": {
+    "tagline": "Packaging, solved by design.",
+    "heroLine": "We find what's wrong with your pack, then fix it. On screen and on the shelf.",
+    "reelHeading": "See how a pack gets solved.",
+    "reelVideo": "",
+    "reelPoster": "",
+    "manifesto": "Most packaging fails quietly. It crushes in transit, hides on the shelf, or costs more than it should. We start with the problem, not the artwork.",
+    "legacyLine": "pigmint is a unit of Jothi Calendar. New studio, 30+ years of experience behind it.",
+    "stats": [
+      {
+        "value": "30",
+        "suffix": "+",
+        "label": "Years of experience, through Jothi Calendar"
+      },
+      {
+        "value": "100",
+        "suffix": "+",
+        "label": "Projects shipped (placeholder)"
+      },
+      {
+        "value": "500",
+        "suffix": "K+",
+        "label": "Units manufactured (placeholder)"
+      }
+    ]
+  },
+  "about": {
+    "intro": "pigmint solves packaging problems. We find what's wrong with your pack, then fix it. On screen and on the shelf.",
+    "founderName": "Santhose Sivan",
+    "founderRole": "Founder",
+    "founderLine": "",
+    "founderPhoto": ""
+  },
+  "projects": [
+    {
+      "id": "thinai",
+      "name": "Thinai & Co.",
+      "year": "2026",
+      "industry": "Bakery",
+      "service": "make",
+      "problem": "Bags that crushed the bake",
+      "solution": "Gable carry box with a die-cut handle",
+      "image": "",
+      "art": "gable",
+      "featured": true
+    },
+    {
+      "id": "kaapi",
+      "name": "Kaapi Kadai",
+      "year": "2026",
+      "industry": "Beverage",
+      "service": "design",
+      "problem": "Lost on the shelf",
+      "solution": "Filter coffee sleeve pack with a window",
+      "image": "",
+      "art": "sleeve",
+      "featured": true
+    },
+    {
+      "id": "mittai",
+      "name": "Mittai",
+      "year": "2025",
+      "industry": "Sweets",
+      "service": "make",
+      "problem": "Costly to ship assembled",
+      "solution": "Festive gift box that ships flat",
+      "image": "",
+      "art": "giftbox",
+      "featured": true
+    },
+    {
+      "id": "tiffin",
+      "name": "Tiffin Lab",
+      "year": "2025",
+      "industry": "Food delivery",
+      "service": "design",
+      "problem": "Curry on the back seat",
+      "solution": "Meal box with a locking lid",
+      "image": "",
+      "art": "mealbox",
+      "featured": false
+    },
+    {
+      "id": "nool",
+      "name": "Nool",
+      "year": "2025",
+      "industry": "Apparel",
+      "service": "design",
+      "problem": "Returns with no way back",
+      "solution": "Returnable mailer with a tear strip",
+      "image": "",
+      "art": "mailer",
+      "featured": true
+    },
+    {
+      "id": "verdant",
+      "name": "Verdant",
+      "year": "2025",
+      "industry": "Skincare",
+      "service": "make",
+      "problem": "A plastic tray inside",
+      "solution": "Plastic-free carton with a paper insert",
+      "image": "",
+      "art": "carton",
+      "featured": true
+    },
+    {
+      "id": "podi",
+      "name": "Podi & Co.",
+      "year": "2024",
+      "industry": "Spices",
+      "service": "make",
+      "problem": "Spills at every pour",
+      "solution": "Spice carton with a pour spout",
+      "image": "",
+      "art": "spout",
+      "featured": false
+    },
+    {
+      "id": "crunchwala",
+      "name": "Crunchwala",
+      "year": "2024",
+      "industry": "Snacks",
+      "service": "make",
+      "problem": "Hidden behind the shelf lip",
+      "solution": "Shelf-ready rusk box with a view window",
+      "image": "",
+      "art": "rusk",
+      "featured": true
+    }
+  ]
+}
