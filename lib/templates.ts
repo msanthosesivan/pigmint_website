@@ -1,6 +1,7 @@
 // Server-side HTML for every public page. Markup is kept as tested HTML strings;
 // all editable content is injected (escaped) from data/content.json.
 import type { Content, Project } from "./content";
+import type { MakeCategory } from "./make";
 import { ART } from "./art";
 
 export const e = (v: unknown) =>
@@ -86,7 +87,7 @@ const NAV = `<div class="nav px s-base" id="nav">
 <svg viewBox="0 0 2336 660" aria-hidden="true" style="height:42px;width:auto;display:block;color:var(--fg)"><use href="#wm"></use></svg>
 </a>
 <nav class="nav-links" aria-label="Primary">
-<a href="/work" data-r="work">Work</a><a href="/services" data-r="services">Services</a><a href="/about" data-r="about">About</a><a href="/contact" data-r="contact">Contact</a>
+<a href="/work" data-r="work">Work</a><a href="/what-we-make" data-r="what-we-make">What we make</a><a href="/services" data-r="services">Services</a><a href="/about" data-r="about">About</a><a href="/contact" data-r="contact">Contact</a>
 </nav>
 <div style="display:flex;align-items:center;gap:12px">
 <button type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
@@ -100,6 +101,7 @@ const NAV = `<div class="nav px s-base" id="nav">
 <div id="mnav" class="s-base">
 <a href="/">Home</a>
 <a href="/work" data-r="work">Work</a>
+<a href="/what-we-make" data-r="what-we-make">What we make</a>
 <a href="/services" data-r="services">Services</a>
 <a href="/about" data-r="about">About</a>
 <a href="/contact" data-r="contact">Contact</a>
@@ -394,6 +396,61 @@ export function contactHtml(c: Content) {
 </section>
 ` + `</main>`;
 }
+function makeCategory(k: MakeCategory, i: number, itemsLabel: string) {
+  const lazy = i ? ' loading="lazy"' : "";
+  const img = k.image ? `<img src="${e(k.image)}" alt="${e(k.imageAlt || k.title)}"${lazy} decoding="async" onerror="this.remove()">` : "";
+  const video = k.video ? `<video src="${e(k.video)}" muted loop autoplay playsinline preload="metadata" aria-label="${e(k.imageAlt || k.title)}" onerror="this.remove()"></video>` : "";
+  const sound = k.sound ? `<button type="button" class="snd" aria-pressed="false">Sound off</button><audio src="${e(k.sound)}" loop preload="none"></audio>` : "";
+  const items = k.items.map((p) => `<li><figure class="ph">${p.image ? `<img src="${e(p.image)}" alt="${e(p.name)}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}</figure><h3>${e(p.name)}</h3><p>${e(p.text)}</p></li>`).join("\n");
+  return `<section id="${e(k.id)}" class="cat ${i % 2 ? "s-base" : "s-surf"} px">
+<div class="wrap">
+<div class="lab rv"><span style="color:var(--emt)">[${pad(i + 1)}]</span> ${e(k.label)}</div>
+<div class="cat-top">
+<h2 class="disp rv">${e(k.title)}</h2>
+<div class="cat-copy rv">
+<p class="disp sub">${e(k.sub)}</p>
+<p class="txt">${e(k.text)}</p>
+</div>
+</div>
+<figure class="ph ph-hero rv">${img}${video}${sound}</figure>
+${items ? `<span class="lab items-lab">${e(itemsLabel)}</span>\n<ol class="items">\n${items}\n</ol>` : ""}
+</div>
+</section>`;
+}
+
+export function makeHtml(c: Content) {
+  const m = c.make;
+  const index = m.categories.map((k, i) => `<a href="#${e(k.id)}"><span class="lab n">${pad(i + 1)}</span><span class="disp t">${e(k.title)}</span><span class="s">${e(k.sub.replace(/\.$/, ""))}</span></a>`).join("\n");
+  const materials = m.materials.map((t) => `<span>${e(t)}</span>`).join('<i aria-hidden="true"></i>');
+  return `<main class="page" data-page="what-we-make">
+<header class="mk-hero s-base px">
+<div class="lab mk-top hf"><span>${e(m.heroLabel)}</span><span>${e(m.heroNote)}</span></div>
+<div>
+<h1 class="disp hf">${e(m.heroTitle)}</h1>
+<p class="mk-lede hf">${e(m.heroIntro)}</p>
+</div>
+<nav class="idx hf" aria-label="Categories">
+${index}
+</nav>
+</header>
+${m.categories.map((k, i) => makeCategory(k, i, m.itemsLabel)).join("\n")}
+${materials ? `<section class="mat s-band px" aria-label="${e(m.materialsLabel)}">
+<div class="wrap">
+<div class="lab">${e(m.materialsLabel)}</div>
+<div class="mat-row disp">${materials}</div>
+</div>
+</section>` : ""}
+<section class="cta s-forest px">
+<h2 class="disp rv">${e(m.ctaTitle)}</h2>
+<p class="rv">${e(m.ctaText)}</p>
+<div class="rv" style="display:flex;flex-direction:column;align-items:center">
+<a class="pill btn-xl" href="/contact">Let's talk</a>
+<a class="cta-mail" href="mailto:${e(c.site.email)}">${e(c.site.email)}</a>
+</div>
+</section>
+</main>`;
+}
+
 function footer(c: Content) {
   return `<footer class="s-base px" style="background:var(--bg);color:var(--fg);padding-top:120px;padding-bottom:32px;display:flex;flex-direction:column;gap:96px">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:48px">
@@ -409,6 +466,7 @@ function footer(c: Content) {
 <a href="/about" style="padding:9px 0;text-decoration:none"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a>
 <a href="${e(c.site.linkedin||'#top')}" rel="noopener" style="padding:9px 0;text-decoration:none"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a>
 <a href="/" style="padding:9px 0;text-decoration:none"><span class="roll"><span>Home</span><span aria-hidden="true">Home</span></span></a>
+<a href="/what-we-make" style="padding:9px 0;text-decoration:none"><span class="roll"><span>What we make</span><span aria-hidden="true">What we make</span></span></a>
 </nav>
 <div style="display:flex;flex-direction:column;gap:16px">
 <span class="lab" style="color:var(--mut)">Studio</span>
