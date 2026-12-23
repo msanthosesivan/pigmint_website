@@ -16,6 +16,9 @@ export default function Motion({ page }: { page: string }) {
           try { w.THREE = await import("three"); } catch {}
           const m = await import("./motion/home");
           m.runHome(); m.runMenu();
+        } else if (page === "what-we-make") {
+          const [m, s, k] = await Promise.all([import("./motion/home"), import("./motion/sub"), import("./motion/make")]);
+          s.runCommon(); m.runMenu(); k.runMake();
         } else {
           const [m, s] = await Promise.all([import("./motion/home"), import("./motion/sub")]);
           s.runCommon(); m.runMenu(); s.runSub();

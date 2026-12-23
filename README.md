@@ -14,7 +14,7 @@ For production: `npm run build` then `npm start`.
 
 ## Pages
 
-`/` Home, `/work` Work, `/services` Services, `/about` About, `/contact` Contact.
+`/` Home, `/work` Work, `/what-we-make` What we make, `/services` Services, `/about` About, `/contact` Contact.
 
 ## Content
 
@@ -43,5 +43,6 @@ There is no database yet: content is stored as files. Host the website and the a
 - `app/` routes, the contact API, media files, sitemap, robots
 - `lib/templates.ts` the HTML for each page, filled from the content
 - `lib/content.ts` content types, defaults and file storage
+- `lib/make.ts` types and defaults for the What we make page (same file in `pigmint-admin`)
 - `lib/art.ts` placeholder drawings for projects without an image
 - `components/motion/` GSAP, Lenis and Three.js animation
